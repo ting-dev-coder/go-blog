@@ -1,36 +1,26 @@
 package main
 
 import (
+	"go-personal-blog/common"
+	"go-personal-blog/router"
 	"log"
 	"net/http"
-	"os"
-	"text/template"
 )
 
-type IndexData struct {
-	Title string `json:"title"` //大寫表示外部可訪問
-	Desc  string `json:"desc"`
-}
-
-func index(w http.ResponseWriter, r *http.Request) {
-	var indexData IndexData
-	indexData.Title = "我的網站"
-	indexData.Desc = "入門教學"
-	t := template.New("index.html")
-
-	path, _ := os.Getwd()
-	t, _ = t.ParseFiles(path + "/template/index.html")
-	t.Execute(w, indexData)
+func init() {
+	common.LoadTemplate()
 }
 
 func main() {
-	// 入口：一個專案只有一個入口
+	//程序入口，一个项目 只能有一个入口
+	//web程序，http协议 ip port
 	server := http.Server{
 		Addr: "127.0.0.1:8080",
 	}
-	http.HandleFunc("/", index)
 
+	router.Router()
 	if err := server.ListenAndServe(); err != nil {
 		log.Println(err)
 	}
+	log.Println("Server running...")
 }
